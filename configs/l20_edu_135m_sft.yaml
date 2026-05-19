@@ -11,6 +11,7 @@ dataset:
   eval_split: test_sft
   streaming: true
   local_jsonl_path:
+  eval_local_jsonl_path:
   messages_column: messages
   instruction_column: instruction
   input_column: input
