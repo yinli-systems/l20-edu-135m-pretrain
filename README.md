@@ -1,4 +1,6 @@
-# L20-Edu-135M
+# L20-Edu-135M · Lyric-135M
+
+**134.5M parameters · ~13B pretraining tokens · one NVIDIA L20**
 
 > Part of [Pretraining Lab](https://github.com/yinli-systems/pretraining-lab),
 > an evidence-first collection of from-scratch language models trained on one
@@ -9,23 +11,10 @@ The project trains a Llama-style decoder model from scratch, continues it on a
 strictly filtered Stage 4 mixture, evaluates public baselines under the same
 `lm-eval` harness, and records a small-model RLVR negative result.
 
-- Model: [AliceYin/l20-edu-135m](https://huggingface.co/AliceYin/l20-edu-135m)
-- Paper draft: [paper/l20_edu_135m_arxiv.pdf](paper/l20_edu_135m_arxiv.pdf)
+- Model: [Lyric-135M](https://huggingface.co/epode-ai/Lyric-135M) (originally L20-Edu-135M)
+- Paper: [arXiv:2606.22189](https://arxiv.org/abs/2606.22189) · [local paper draft](paper/l20_edu_135m_arxiv.pdf)
 - Technical report: [docs/project_report/TECHNICAL_REPORT.md](docs/project_report/TECHNICAL_REPORT.md)
 - Curated result files: [results/](results/)
-
-Latest controlled experiment: the
-[FineWeb-Edu 1B schedule pair](results/fineweb_1b/README.md) completed on one
-RTX 4090 per 141.6M-wide run. WSD lowered endpoint validation perplexity by
-6.56% in one seed; the two 134.5M deep-thin runs OOMed, so the four-cell
-factorial remains incomplete. No downstream gain is established. Its corrected
-dense-BF16 MFU estimate is about 45.1%, not the archived 90.2% computed with
-the smaller, non-BF16-Tensor denominator.
-
-Follow-up: [memory-matched recovery probes](results/fineweb_recovery/README.md)
-passed three real optimizer updates on both architectures with microbatch 2
-and accumulation 39. The three-seed full matrix is configured but not launched;
-storage safety remains a gate. This does not change the historical quality result.
 
 ## Why This Repo Exists
 
@@ -56,6 +45,21 @@ SmolLM2-135M is about 84.4% of the mean with about 0.65% of the token budget.
 The six-task suite is ARC-Challenge, ARC-Easy, HellaSwag, LAMBADA OpenAI, PIQA,
 and WinoGrande. Baseline numbers are self-run with the same harness protocol
 where possible, not copied from leaderboards.
+
+## Follow-up experiments
+
+Latest controlled experiment: the
+[FineWeb-Edu 1B schedule pair](results/fineweb_1b/README.md) completed on one
+RTX 4090 per 141.6M-wide run. WSD lowered endpoint validation perplexity by
+6.56% in one seed; the two 134.5M deep-thin runs OOMed, so the four-cell
+factorial remains incomplete. No downstream gain is established. Its corrected
+dense-BF16 MFU estimate is about 45.1%, not the archived 90.2% computed with
+the smaller, non-BF16-Tensor denominator.
+
+Follow-up: [memory-matched recovery probes](results/fineweb_recovery/README.md)
+passed three real optimizer updates on both architectures with microbatch 2
+and accumulation 39. The three-seed full matrix is configured but not launched;
+storage safety remains a gate. This does not change the historical quality result.
 
 ## Evidence Map
 
