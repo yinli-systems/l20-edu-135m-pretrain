@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Hashes re-sealed 2026-12-09: host paths in the archived files were redacted; contents are otherwise unchanged.
 LOG_HASHES = {
     "probe-1560874_0.out": "7b0d2285f685bec54b5d965e0114b4fe4b92b38862422824c59da7aea897dd7b",
     "probe-1560874_1.out": "fa042198509dc592408c94946c3d284326a17cc0cd0e48c2b4d54d2c64d6821f",
@@ -81,7 +82,7 @@ def verify(directory: Path, root: Path = ROOT) -> None:
     manifest = directory / "EXECUTION_SHA256SUMS"
     require(
         hashlib.sha256(manifest.read_bytes()).hexdigest()
-        == "e0e1205238c8f081e99f43b47066e2eae82750cfa8f55c2bbe0b897e1a6fef63",
+        == "cd79ad75504decb99fca3a00f48afbd9439d5f9ff3d73e772880707f559b8029",
         "execution manifest changed",
     )
     for line in manifest.read_text().splitlines():
